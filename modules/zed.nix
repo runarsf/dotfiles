@@ -16,8 +16,12 @@ _: {
       lib,
       osConfig,
       pkgs,
+      self,
       ...
     }:
+    let
+      inherit (pkgs.stdenv.hostPlatform) system;
+    in
     {
       config = lib.mkIf (osConfig.host.desktop or true) {
         programs = {
@@ -30,6 +34,7 @@ _: {
 
         home.packages = with pkgs; [
           ansifilter
+          (hiPrio self.packages.${system}.htmx-html-ls)
         ];
       };
     };

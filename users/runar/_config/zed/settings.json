@@ -411,6 +411,9 @@
       }
     }
   },
+  "whitespace_map": {
+    "tab": ""
+  },
   "tabs": {
     "show_diagnostics": "all",
     "close_position": "right",
@@ -419,6 +422,10 @@
   },
   "tab_size": 2,
   "languages": {
+    "Rust": {
+      "tab_size": 4,
+      "hard_tabs": true
+    },
     "Angular": {
       "prettier": {
         "allowed": true
@@ -522,6 +529,7 @@
     "graphviz": true,
     "haskell": true,
     "html": true,
+    "html-jinja": true,
     "http": true,
     "hurl": true,
     "ini": true,

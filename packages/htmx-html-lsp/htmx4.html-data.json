@@ -1,0 +1,1249 @@
+{
+  "version": 1.1,
+  "globalAttributes": [
+    {
+      "name": "hx-get",
+      "description": "Issue a GET to the URL. In htmx 4 it no longer includes the enclosing form; add `hx-include=\"closest form\"`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-get"
+        }
+      ]
+    },
+    {
+      "name": "hx-post",
+      "description": "Issue a POST to the URL.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-post"
+        }
+      ]
+    },
+    {
+      "name": "hx-put",
+      "description": "Issue a PUT to the URL.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-put"
+        }
+      ]
+    },
+    {
+      "name": "hx-patch",
+      "description": "Issue a PATCH to the URL.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-patch"
+        }
+      ]
+    },
+    {
+      "name": "hx-delete",
+      "description": "Issue a DELETE to the URL. In htmx 4 it no longer includes the enclosing form.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-delete"
+        }
+      ]
+    },
+    {
+      "name": "hx-query",
+      "description": "Issue a QUERY request to the URL.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-query"
+        }
+      ]
+    },
+    {
+      "name": "hx-action",
+      "description": "URL that receives the request (use with `hx-method`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-action"
+        }
+      ]
+    },
+    {
+      "name": "hx-method",
+      "description": "HTTP method for the request (use with `hx-action`).",
+      "valueSet": "hx-method",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-method"
+        }
+      ]
+    },
+    {
+      "name": "hx-method:inherited",
+      "description": "`hx-method`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nHTTP method for the request (use with `hx-action`).",
+      "valueSet": "hx-method",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-method"
+        }
+      ]
+    },
+    {
+      "name": "hx-trigger",
+      "description": "When the element issues requests: `event[filter] modifiers`. Modifiers: `changed`, `delay:`, `throttle:`, `from:`, `target:`, `prevent`, `stop`, `halt`, `capture`, `passive`, `once`. The `queue` modifier was removed (use `hx-sync`).",
+      "valueSet": "hx-trigger",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-trigger"
+        }
+      ]
+    },
+    {
+      "name": "hx-trigger:inherited",
+      "description": "`hx-trigger`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nWhen the element issues requests: `event[filter] modifiers`. Modifiers: `changed`, `delay:`, `throttle:`, `from:`, `target:`, `prevent`, `stop`, `halt`, `capture`, `passive`, `once`. The `queue` modifier was removed (use `hx-sync`).",
+      "valueSet": "hx-trigger",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-trigger"
+        }
+      ]
+    },
+    {
+      "name": "hx-target",
+      "description": "Where the response is inserted (CSS or extended selector).",
+      "valueSet": "hx-target",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-target"
+        }
+      ]
+    },
+    {
+      "name": "hx-target:inherited",
+      "description": "`hx-target`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nWhere the response is inserted (CSS or extended selector).",
+      "valueSet": "hx-target",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-target"
+        }
+      ]
+    },
+    {
+      "name": "hx-swap",
+      "description": "How the response is inserted. Modifiers: `swap:`, `settle:`, `transition:`, `ignoreTitle`, `strip`, `focusScroll`, `swapEmpty`, `scroll:`, `show:`, `target:`.",
+      "valueSet": "hx-swap",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-swap"
+        }
+      ]
+    },
+    {
+      "name": "hx-swap:inherited",
+      "description": "`hx-swap`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nHow the response is inserted. Modifiers: `swap:`, `settle:`, `transition:`, `ignoreTitle`, `strip`, `focusScroll`, `swapEmpty`, `scroll:`, `show:`, `target:`.",
+      "valueSet": "hx-swap",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-swap"
+        }
+      ]
+    },
+    {
+      "name": "hx-select",
+      "description": "CSS selector picking which part of the response is inserted.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-select"
+        }
+      ]
+    },
+    {
+      "name": "hx-select:inherited",
+      "description": "`hx-select`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nCSS selector picking which part of the response is inserted.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-select"
+        }
+      ]
+    },
+    {
+      "name": "hx-select-oob",
+      "description": "Response elements (by id) to swap out-of-band.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-select-oob"
+        }
+      ]
+    },
+    {
+      "name": "hx-select-oob:inherited",
+      "description": "`hx-select-oob`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nResponse elements (by id) to swap out-of-band.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-select-oob"
+        }
+      ]
+    },
+    {
+      "name": "hx-swap-oob",
+      "description": "Marks a response element for an out-of-band swap by matching `id`. In htmx 4 OOB swaps run after the main swap.",
+      "valueSet": "hx-oob",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-swap-oob"
+        }
+      ]
+    },
+    {
+      "name": "hx-confirm",
+      "description": "Confirmation prompt before the request. Supports `js:` prefix (replaces `hx-prompt`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-confirm"
+        }
+      ]
+    },
+    {
+      "name": "hx-confirm:inherited",
+      "description": "`hx-confirm`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nConfirmation prompt before the request. Supports `js:` prefix (replaces `hx-prompt`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-confirm"
+        }
+      ]
+    },
+    {
+      "name": "hx-on",
+      "description": "Extended form: `hx-on=\"event[filter] modifiers, ... -> js\"`. Use this for camelCase events (attribute names are lowercased).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-vals",
+      "description": "Extra request values as JSON, or `js:{...}` (replaces `hx-vars`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-vals"
+        }
+      ]
+    },
+    {
+      "name": "hx-vals:inherited",
+      "description": "`hx-vals`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nExtra request values as JSON, or `js:{...}` (replaces `hx-vars`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-vals"
+        }
+      ]
+    },
+    {
+      "name": "hx-include",
+      "description": "Include values from other elements (extended selector).",
+      "valueSet": "hx-include",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-include"
+        }
+      ]
+    },
+    {
+      "name": "hx-include:inherited",
+      "description": "`hx-include`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nInclude values from other elements (extended selector).",
+      "valueSet": "hx-include",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-include"
+        }
+      ]
+    },
+    {
+      "name": "hx-headers",
+      "description": "Extra request headers as JSON (or `js:`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-headers"
+        }
+      ]
+    },
+    {
+      "name": "hx-headers:inherited",
+      "description": "`hx-headers`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nExtra request headers as JSON (or `js:`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-headers"
+        }
+      ]
+    },
+    {
+      "name": "hx-encoding",
+      "description": "Request encoding type.",
+      "valueSet": "hx-encoding",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-encoding"
+        }
+      ]
+    },
+    {
+      "name": "hx-encoding:inherited",
+      "description": "`hx-encoding`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nRequest encoding type.",
+      "valueSet": "hx-encoding",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-encoding"
+        }
+      ]
+    },
+    {
+      "name": "hx-push-url",
+      "description": "Push a URL into browser history (`true`, `false`, or a URL).",
+      "valueSet": "hx-url-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-push-url"
+        }
+      ]
+    },
+    {
+      "name": "hx-push-url:inherited",
+      "description": "`hx-push-url`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nPush a URL into browser history (`true`, `false`, or a URL).",
+      "valueSet": "hx-url-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-push-url"
+        }
+      ]
+    },
+    {
+      "name": "hx-replace-url",
+      "description": "Replace the current URL in history (`true`, `false`, or a URL).",
+      "valueSet": "hx-url-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-replace-url"
+        }
+      ]
+    },
+    {
+      "name": "hx-replace-url:inherited",
+      "description": "`hx-replace-url`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nReplace the current URL in history (`true`, `false`, or a URL).",
+      "valueSet": "hx-url-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-replace-url"
+        }
+      ]
+    },
+    {
+      "name": "hx-history-elt",
+      "description": "Element swapped on history restore.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-history-elt"
+        }
+      ]
+    },
+    {
+      "name": "hx-boost",
+      "description": "Convert links and forms into AJAX requests.",
+      "valueSet": "hx-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-boost"
+        }
+      ]
+    },
+    {
+      "name": "hx-boost:inherited",
+      "description": "`hx-boost`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nConvert links and forms into AJAX requests.",
+      "valueSet": "hx-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-boost"
+        }
+      ]
+    },
+    {
+      "name": "hx-preload",
+      "description": "Preload content before the user triggers the request.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-preload"
+        }
+      ]
+    },
+    {
+      "name": "hx-preload:inherited",
+      "description": "`hx-preload`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nPreload content before the user triggers the request.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-preload"
+        }
+      ]
+    },
+    {
+      "name": "hx-pending",
+      "description": "Show custom content while a request is in flight.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-pending"
+        }
+      ]
+    },
+    {
+      "name": "hx-pending:inherited",
+      "description": "`hx-pending`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nShow custom content while a request is in flight.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-pending"
+        }
+      ]
+    },
+    {
+      "name": "hx-indicator",
+      "description": "Element(s) that get the `htmx-request` class during requests.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-indicator"
+        }
+      ]
+    },
+    {
+      "name": "hx-indicator:inherited",
+      "description": "`hx-indicator`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nElement(s) that get the `htmx-request` class during requests.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-indicator"
+        }
+      ]
+    },
+    {
+      "name": "hx-status",
+      "description": "Per-status behaviour, e.g. `404:target:#errors 5xx:swap:none`. Keys: `swap:`, `target:`, `select:`, `push:`, `replace:`, `transition:`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-status"
+        }
+      ]
+    },
+    {
+      "name": "hx-status:inherited",
+      "description": "`hx-status`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nPer-status behaviour, e.g. `404:target:#errors 5xx:swap:none`. Keys: `swap:`, `target:`, `select:`, `push:`, `replace:`, `transition:`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-status"
+        }
+      ]
+    },
+    {
+      "name": "hx-sync",
+      "description": "Coordinate requests between elements: `<selector>:drop|abort|replace|queue first|last|all`.",
+      "valueSet": "hx-sync",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-sync"
+        }
+      ]
+    },
+    {
+      "name": "hx-sync:inherited",
+      "description": "`hx-sync`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nCoordinate requests between elements: `<selector>:drop|abort|replace|queue first|last|all`.",
+      "valueSet": "hx-sync",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-sync"
+        }
+      ]
+    },
+    {
+      "name": "hx-validate",
+      "description": "Run form validation before the request (non-form elements).",
+      "valueSet": "hx-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-validate"
+        }
+      ]
+    },
+    {
+      "name": "hx-validate:inherited",
+      "description": "`hx-validate`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nRun form validation before the request (non-form elements).",
+      "valueSet": "hx-bool",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-validate"
+        }
+      ]
+    },
+    {
+      "name": "hx-disable",
+      "description": "Elements to disable while the request is in flight (was `hx-disabled-elt` in htmx 2).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-disable"
+        }
+      ]
+    },
+    {
+      "name": "hx-disable:inherited",
+      "description": "`hx-disable`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nElements to disable while the request is in flight (was `hx-disabled-elt` in htmx 2).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-disable"
+        }
+      ]
+    },
+    {
+      "name": "hx-ignore",
+      "description": "Turn off htmx processing for this element and its children (was `hx-disable` in htmx 2).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-ignore"
+        }
+      ]
+    },
+    {
+      "name": "hx-preserve",
+      "description": "Keep this element unchanged across swaps (needs a stable `id`).",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-preserve"
+        }
+      ]
+    },
+    {
+      "name": "hx-morph-skip",
+      "description": "Freeze this element during morph swaps.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-morph-skip"
+        }
+      ]
+    },
+    {
+      "name": "hx-morph-skip-children",
+      "description": "Morph this element's attributes but keep its children.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-morph-skip-children"
+        }
+      ]
+    },
+    {
+      "name": "hx-config",
+      "description": "Per-element request config: JSON or `key:value` (timeout, credentials, ...). Replaces `hx-request`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-config"
+        }
+      ]
+    },
+    {
+      "name": "hx-config:inherited",
+      "description": "`hx-config`, inherited by all descendants (htmx 4 inheritance is explicit).\n\nPer-element request config: JSON or `key:value` (timeout, credentials, ...). Replaces `hx-request`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-config"
+        }
+      ]
+    },
+    {
+      "name": "hx-include:inherited:append",
+      "description": "Add to the inherited `hx-include` value instead of replacing it.",
+      "valueSet": "hx-include",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-include"
+        }
+      ]
+    },
+    {
+      "name": "hx-sse:connect",
+      "description": "**SSE extension** (load `ext/hx-sse.js`). Open a persistent SSE connection to the URL."
+    },
+    {
+      "name": "hx-sse:close",
+      "description": "**SSE extension.** Close the connection after the named event."
+    },
+    {
+      "name": "hx-ws:connect",
+      "description": "**WebSocket extension** (load `ext/hx-ws.js`). Open a WebSocket; incoming HTML swaps into this element."
+    },
+    {
+      "name": "hx-ws:send",
+      "description": "**WebSocket extension.** Send form data + `hx-vals` as JSON over the nearest `hx-ws:connect`."
+    },
+    {
+      "name": "hx-on:click",
+      "description": "Run JavaScript on `click`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:submit",
+      "description": "Run JavaScript on `submit`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:change",
+      "description": "Run JavaScript on `change`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:input",
+      "description": "Run JavaScript on `input`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:keyup",
+      "description": "Run JavaScript on `keyup`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:keydown",
+      "description": "Run JavaScript on `keydown`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:load",
+      "description": "Run JavaScript on `load`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:focus",
+      "description": "Run JavaScript on `focus`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on:blur",
+      "description": "Run JavaScript on `blur`. In scope: `this`, `event`, `event.detail` props, htmx methods.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::config:request",
+      "description": "Run JavaScript on `htmx:config:request`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::confirm",
+      "description": "Run JavaScript on `htmx:confirm`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:request",
+      "description": "Run JavaScript on `htmx:before:request`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:response",
+      "description": "Run JavaScript on `htmx:before:response`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:request",
+      "description": "Run JavaScript on `htmx:after:request`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::response:error",
+      "description": "Run JavaScript on `htmx:response:error`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:swap",
+      "description": "Run JavaScript on `htmx:before:swap`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:settle",
+      "description": "Run JavaScript on `htmx:before:settle`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:settle",
+      "description": "Run JavaScript on `htmx:after:settle`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:swap",
+      "description": "Run JavaScript on `htmx:after:swap`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::finally:swap",
+      "description": "Run JavaScript on `htmx:finally:swap`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::finally:request",
+      "description": "Run JavaScript on `htmx:finally:request`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::error",
+      "description": "Run JavaScript on `htmx:error`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::abort",
+      "description": "Run JavaScript on `htmx:abort`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:init",
+      "description": "Run JavaScript on `htmx:before:init`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:init",
+      "description": "Run JavaScript on `htmx:after:init`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:process",
+      "description": "Run JavaScript on `htmx:before:process`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:process",
+      "description": "Run JavaScript on `htmx:after:process`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:cleanup",
+      "description": "Run JavaScript on `htmx:before:cleanup`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:cleanup",
+      "description": "Run JavaScript on `htmx:after:cleanup`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:history:update",
+      "description": "Run JavaScript on `htmx:before:history:update`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:history:update",
+      "description": "Run JavaScript on `htmx:after:history:update`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:history:push",
+      "description": "Run JavaScript on `htmx:after:history:push`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::after:history:replace",
+      "description": "Run JavaScript on `htmx:after:history:replace`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    },
+    {
+      "name": "hx-on::before:history:restore",
+      "description": "Run JavaScript on `htmx:before:history:restore`.",
+      "references": [
+        {
+          "name": "htmx 4 docs",
+          "url": "https://four.htmx.org/reference/attributes/hx-on"
+        }
+      ]
+    }
+  ],
+  "valueSets": [
+    {
+      "name": "hx-swap",
+      "values": [
+        {
+          "name": "innerHTML",
+          "description": "Replace the target's children (default)."
+        },
+        {
+          "name": "outerHTML",
+          "description": "Replace the whole target element."
+        },
+        {
+          "name": "outerSync",
+          "description": "Like outerHTML, synchronised with the swap lifecycle."
+        },
+        {
+          "name": "innerMorph",
+          "description": "Morph the target's children (preserves focus/state)."
+        },
+        {
+          "name": "outerMorph",
+          "description": "Morph the whole target element."
+        },
+        {
+          "name": "textContent",
+          "description": "Set the target's text content (no HTML parsing)."
+        },
+        {
+          "name": "before",
+          "description": "Alias of beforebegin."
+        },
+        {
+          "name": "beforebegin",
+          "description": "Insert before the target."
+        },
+        {
+          "name": "prepend",
+          "description": "Alias of afterbegin."
+        },
+        {
+          "name": "afterbegin",
+          "description": "Insert before the target's first child."
+        },
+        {
+          "name": "append",
+          "description": "Alias of beforeend."
+        },
+        {
+          "name": "beforeend",
+          "description": "Insert after the target's last child."
+        },
+        {
+          "name": "after",
+          "description": "Alias of afterend."
+        },
+        {
+          "name": "afterend",
+          "description": "Insert after the target."
+        },
+        {
+          "name": "delete",
+          "description": "Remove the target, ignoring the response."
+        },
+        {
+          "name": "none",
+          "description": "Don't swap (out-of-band swaps still run)."
+        }
+      ]
+    },
+    {
+      "name": "hx-target",
+      "values": [
+        {
+          "name": "this",
+          "description": "The element itself."
+        },
+        {
+          "name": "closest ",
+          "description": "Closest ancestor matching a selector."
+        },
+        {
+          "name": "find ",
+          "description": "First descendant matching a selector."
+        },
+        {
+          "name": "next",
+          "description": "Next sibling (optionally `next <sel>`)."
+        },
+        {
+          "name": "previous",
+          "description": "Previous sibling (optionally `previous <sel>`)."
+        },
+        {
+          "name": "body",
+          "description": "The document body."
+        }
+      ]
+    },
+    {
+      "name": "hx-trigger",
+      "values": [
+        {
+          "name": "click"
+        },
+        {
+          "name": "submit"
+        },
+        {
+          "name": "change"
+        },
+        {
+          "name": "input changed delay:500ms",
+          "description": "Debounced input."
+        },
+        {
+          "name": "keyup changed delay:500ms",
+          "description": "Debounced keyup."
+        },
+        {
+          "name": "load",
+          "description": "Fires when the element loads."
+        },
+        {
+          "name": "revealed",
+          "description": "Fires when scrolled into view."
+        },
+        {
+          "name": "intersect once",
+          "description": "IntersectionObserver, once."
+        },
+        {
+          "name": "every 2s",
+          "description": "Polling."
+        }
+      ]
+    },
+    {
+      "name": "hx-sync",
+      "values": [
+        {
+          "name": "this:drop"
+        },
+        {
+          "name": "this:abort"
+        },
+        {
+          "name": "this:replace"
+        },
+        {
+          "name": "this:queue first"
+        },
+        {
+          "name": "this:queue last"
+        },
+        {
+          "name": "this:queue all"
+        },
+        {
+          "name": "closest form:abort"
+        }
+      ]
+    },
+    {
+      "name": "hx-bool",
+      "values": [
+        {
+          "name": "true"
+        },
+        {
+          "name": "false"
+        }
+      ]
+    },
+    {
+      "name": "hx-url-bool",
+      "values": [
+        {
+          "name": "true",
+          "description": "Use the request URL."
+        },
+        {
+          "name": "false",
+          "description": "Disable."
+        }
+      ]
+    },
+    {
+      "name": "hx-oob",
+      "values": [
+        {
+          "name": "true",
+          "description": "outerHTML swap by id."
+        },
+        {
+          "name": "innerHTML"
+        },
+        {
+          "name": "outerHTML"
+        },
+        {
+          "name": "innerMorph"
+        },
+        {
+          "name": "outerMorph"
+        },
+        {
+          "name": "beforebegin"
+        },
+        {
+          "name": "afterbegin"
+        },
+        {
+          "name": "beforeend"
+        },
+        {
+          "name": "afterend"
+        },
+        {
+          "name": "delete"
+        },
+        {
+          "name": "none"
+        }
+      ]
+    },
+    {
+      "name": "hx-encoding",
+      "values": [
+        {
+          "name": "multipart/form-data",
+          "description": "Needed for file uploads."
+        }
+      ]
+    },
+    {
+      "name": "hx-include",
+      "values": [
+        {
+          "name": "closest form",
+          "description": "Include the enclosing form (needed for hx-get/hx-delete in htmx 4)."
+        },
+        {
+          "name": "this"
+        },
+        {
+          "name": "find input"
+        }
+      ]
+    },
+    {
+      "name": "hx-method",
+      "values": [
+        {
+          "name": "get"
+        },
+        {
+          "name": "post"
+        },
+        {
+          "name": "put"
+        },
+        {
+          "name": "patch"
+        },
+        {
+          "name": "delete"
+        },
+        {
+          "name": "query"
+        }
+      ]
+    }
+  ]
+}
