@@ -130,11 +130,11 @@
           (kb "SUPER" "F" "hl.dsp.window.fullscreen({ mode = 0 })" { })
           (kb "SUPER" "A" (exec hypr-pin) { })
           (kb "ALT" "P"
-            (exec ''${lib.getExe pkgs.grim} -g "$(${lib.getExe pkgs.slurp})" - | ${lib.getExe' pkgs.imagemagick "convert"} - -shave 1x1 PNG:- | ${lib.getExe' pkgs.wl-clipboard "wl-copy"}'')
+            (exec ''${lib.getExe pkgs.grim} -g "$(${lib.getExe pkgs.slurp})" - | ${lib.getExe' pkgs.wl-clipboard "wl-copy"} --type image/png'')
             { }
           )
           (kb "ALT SHIFT" "P"
-            (exec ''${lib.getExe pkgs.grim} -g "$(${lib.getExe pkgs.slurp})" - | ${lib.getExe' pkgs.imagemagick "convert"} - -shave 1x1 PNG:- | ${lib.getExe pkgs.swappy} -f -'')
+            (exec ''${lib.getExe pkgs.grim} -g "$(${lib.getExe pkgs.slurp})" - | ${lib.getExe pkgs.waytator} --stdin --name Screenshot.png --close-on-copy'')
             { }
           )
 
@@ -270,6 +270,12 @@
             };
             pin = true;
             stay_focused = true;
+          }
+          {
+            match = {
+              class = "^dev\\.faetalize\\.waytator$";
+            };
+            float = true;
           }
 
           {
@@ -759,6 +765,13 @@
                 };
               };
               layer_rule = [
+                {
+                  # slurp's close animation is still on screen when grim captures.
+                  match = {
+                    namespace = "^selection$";
+                  };
+                  no_anim = true;
+                }
                 {
                   match = {
                     namespace = "wofi";

@@ -90,6 +90,7 @@
               mplus-outline-fonts.githubRelease
             ]
             ++ (with pkgs.nerd-fonts; [
+              symbols-only
               caskaydia-cove
               caskaydia-mono
               comic-shanns-mono
