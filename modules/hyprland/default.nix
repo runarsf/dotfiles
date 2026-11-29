@@ -81,6 +81,11 @@
         hypr-workspace = "${writeNuBin "hypr-workspace" (builtins.readFile ./bin/workspace.nu)}/bin/hypr-workspace";
         hypr-fit = "${writeNuBin "hypr-fit" (builtins.readFile ./bin/fit.nu)}/bin/hypr-fit";
 
+        # grimblast's own hyprctl would be a different build than the running one.
+        grimblast = lib.getExe (
+          pkgs.grimblast.override { hyprland = inputs.hyprland.packages.${system}.hyprland; }
+        );
+
         pypr = lib.getExe pkgs.pyprland;
 
         terminal = config.modules.terminal.command;
@@ -129,12 +134,9 @@
           # (kb "SUPER ALT" "F" "hl.dsp.workspace.opt(\"allfloat\")" {})
           (kb "SUPER" "F" "hl.dsp.window.fullscreen({ mode = 0 })" { })
           (kb "SUPER" "A" (exec hypr-pin) { })
-          (kb "ALT" "P"
-            (exec ''${lib.getExe pkgs.grim} -g "$(${lib.getExe pkgs.slurp})" - | ${lib.getExe' pkgs.wl-clipboard "wl-copy"} --type image/png'')
-            { }
-          )
+          (kb "ALT" "P" (exec "${grimblast} --freeze copy area") { })
           (kb "ALT SHIFT" "P"
-            (exec ''${lib.getExe pkgs.grim} -g "$(${lib.getExe pkgs.slurp})" - | ${lib.getExe pkgs.waytator} --stdin --name Screenshot.png --close-on-copy'')
+            (exec ''${grimblast} --freeze save area - | ${lib.getExe pkgs.waytator} --stdin --name Screenshot.png --close-on-copy'')
             { }
           )
 
@@ -769,6 +771,13 @@
                   # slurp's close animation is still on screen when grim captures.
                   match = {
                     namespace = "^selection$";
+                  };
+                  no_anim = true;
+                }
+                {
+                  # Otherwise the freeze pops in instead of appearing at once.
+                  match = {
+                    namespace = "^hyprpicker$";
                   };
                   no_anim = true;
                 }
