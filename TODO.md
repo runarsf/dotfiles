@@ -49,6 +49,7 @@
 - go over dms options
 - fail2ban
 - convert mkService to a module instead like users and hosts
+- should moving windows left/right also cross monitor boundaries like moving focus?
 
 ## Containers
 

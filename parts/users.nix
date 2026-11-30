@@ -26,6 +26,7 @@ let
     "flatpak"
     "hypridle"
     "hyprlock"
+    "keyring"
     "migrations"
     "network"
     "niks"

@@ -269,6 +269,11 @@ _: {
               alias =
                 let
                   mkGitFn = body: "!fn() { ${replaceString "\n" " " body} }; fn";
+                  # sets $default to origin's HEAD branch
+                  defaultBranch = ''
+                    default=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||');
+                    default=''${default:-$(git config --get init.defaultBranch || echo main)};
+                  '';
                 in
                 rec {
                   alias = "config --get-regexp alias";
@@ -288,9 +293,21 @@ _: {
                   graph = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
 
                   pull-all = mkGitFn "find . -type d -depth 1 -exec git --git-dir={}/.git --work-tree=$PWD/{} pull ';';";
-                  discard-all = mkGitFn "git checkout main; git branch | grep -v 'main' | xargs git branch -D;";
 
-                  purge = mkGitFn "git delete-all-branches; git fetch --prune; git reset --hard origin/main; git clean -df;";
+                  delete-all-branches = mkGitFn ''
+                    ${defaultBranch}
+                    git checkout "$default";
+                    git branch --format='%(refname:short)' | grep -vx "$default" | xargs -r git branch -D;
+                  '';
+                  discard-all = delete-all-branches;
+
+                  purge = mkGitFn ''
+                    ${defaultBranch}
+                    git delete-all-branches;
+                    git fetch --prune;
+                    git reset --hard "origin/$default";
+                    git clean -df;
+                  '';
 
                   hide = mkGitFn ''
                     if [ "$#" -eq 0 ]; then
@@ -374,6 +391,13 @@ _: {
                   exit 0
                 fi
 
+                # git only ever gives a hook a tty on stderr. No tty there means
+                # something cloned us non-interactively (fvm, scripts, IDEs) and
+                # there is nobody to answer the prompt.
+                if [ ! -t 2 ]; then
+                  exit 0
+                fi
+
                 remote_url="$(git config --get remote.origin.url)"
                 case "$remote_url" in
                   *github.com*) exit 0;;
@@ -394,7 +418,9 @@ _: {
                     |> concatStringsSep " "
                   })"
 
-                git config --local user.email "$email"
+                if [ -n "$email" ]; then
+                  git config --local user.email "$email"
+                fi
               '';
             };
           in
