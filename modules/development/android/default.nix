@@ -11,7 +11,7 @@
       ...
     }:
     let
-      inherit (lib) mkEnableOption optionals;
+      inherit (lib) mkEnableOption mkIf optionals;
 
       cfg = config.modules.android;
 
@@ -32,11 +32,8 @@
       };
 
       config = {
-        users.groups = {
-          adbusers.members = config.primaryUsers;
-          plugdev.members = config.primaryUsers;
-          kvm.members = config.primaryUsers;
-        };
+        # /dev/kvm for the emulator
+        users.groups.kvm.members = mkIf cfg.sdk config.primaryUsers;
 
         environment.systemPackages =
           with pkgs;
