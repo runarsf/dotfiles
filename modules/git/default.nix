@@ -1,5 +1,6 @@
-_: {
-  flake.homeModules.git =
+{ lib', ... }:
+{
+  flake.homeModules.git = lib'.mkModule "git" (
     {
       config,
       pkgs,
@@ -13,6 +14,9 @@ _: {
         mkEnableOption
         mkOption
         mkDefault
+        mkForce
+        getExe
+        escapeShellArg
         concatStringsSep
         optionalAttrs
         ;
@@ -36,6 +40,41 @@ _: {
           ))
         ];
       } (readFile ./bin/localignore.nu);
+
+      realGit = pkgs.git;
+      deltaCmd = getExe config.programs.delta.package;
+      logPager = "${deltaCmd} --pager='less -RF +G'";
+
+      gitLogWrapper = pkgs.writeShellScript "git" ''
+        real=${realGit}/bin/git
+
+        # Only reverse interactive `git log`; piped/scripted output stays untouched.
+        if [ "''${1-}" = log ] && [ -t 1 ]; then
+          shift
+          for arg in "$@"; do
+            case $arg in
+              # Incompatible with --reverse: run normally, with delta anchored at the top.
+              --graph|-g|--walk-reflogs)
+                exec "$real" -c pager.log=${escapeShellArg deltaCmd} log "$@" ;;
+              --) break ;;
+            esac
+          done
+          exec "$real" log --reverse "$@"
+        fi
+
+        exec "$real" "$@"
+      '';
+
+      gitWrapped = pkgs.symlinkJoin {
+        name = "git-${realGit.version}";
+        paths = [ realGit ]; # keeps man pages, completions, git-* subcommands
+        postBuild = ''
+          rm $out/bin/git
+          ln -s ${gitLogWrapper} $out/bin/git
+        '';
+        inherit (realGit) meta;
+        passthru.version = realGit.version;
+      };
     in
     {
       options.modules.git = {
@@ -85,8 +124,15 @@ _: {
         programs = {
           git = {
             enable = true;
+            # Workaround for making `git log` be reversed,
+            # since there is no way to override a built-in git command.
+            package = gitWrapped;
 
             lfs.enable = true;
+
+            # delta claims pager.log too; mkForce in `settings` would not survive the
+            # merge into iniContent, so override the leaf directly.
+            iniContent.pager.log = mkForce logPager;
 
             settings = {
               init.defaultBranch = "main";
@@ -112,6 +158,7 @@ _: {
               rebase.missingCommitsCheck = "error";
               # https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/
               rebase.updateRefs = true;
+              core.pager = "bat --plain";
               core.excludesFile =
                 ''
                   # Created by https://www.toptal.com/developers/gitignore/api/linux,direnv,vim,jetbrains+all
@@ -289,6 +336,7 @@ _: {
                   recent = "log -3";
                   latest = "log -1";
                   last = latest;
+                  history = "log";
 
                   graph = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
 
@@ -426,5 +474,6 @@ _: {
           in
           "${source}/bin/post-checkout";
       };
-    };
+    }
+  );
 }

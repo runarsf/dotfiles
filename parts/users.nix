@@ -43,6 +43,7 @@ let
     "xdg"
     "zed"
     "zsh"
+    "yazi"
   ];
 
   userModule =

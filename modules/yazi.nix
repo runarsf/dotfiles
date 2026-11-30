@@ -1,8 +1,7 @@
 _: {
-  flake.homeModules.yazi = { pkgs, ... }: {
+  flake.homeModules.yazi = { config, pkgs, ... }: {
     home.packages = with pkgs; [ exiftool ];
-    # NOTE This only works for posix compliant shells, not nushell
-    # home.shellAliases."fm" = ''${config.programs.yazi.package}/bin/yazi --cwd-file /tmp/yazi.dir "$@" && cd "$(\cat /tmp/yazi.dir)"'';
+    home.shellAliases."fm" = ''${config.programs.yazi.package}/bin/yazi --cwd-file /tmp/yazi.dir "$@" && cd "$(\cat /tmp/yazi.dir)"'';
 
     xdg.configFile = {
       "yazi/init.lua".text = ''
@@ -116,14 +115,14 @@ _: {
               run = "plugin --sync smart-paste";
               desc = "Paste into the hovered directory or CWD";
             }
-            {
-              on = [
-                "d"
-                "r"
-              ];
-              run = "shell '${pkgs.dragon-drop}/bin/dragon-drop -x -i -T \"$1\"' --confirm";
-              desc = "Drag-and-drop the hovered file";
-            }
+            # {
+            #   on = [
+            #     "d"
+            #     "r"
+            #   ];
+            #   run = "shell '${pkgs.dragon-drop}/bin/dragon-drop -x -i -T \"$1\"' --confirm";
+            #   desc = "Drag-and-drop the hovered file";
+            # }
             {
               on = [
                 "d"
