@@ -139,6 +139,7 @@
               "zed"
               "zen-browser"
               "nixvim"
+              "noctalia"
             ];
           };
 

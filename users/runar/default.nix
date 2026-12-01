@@ -35,9 +35,6 @@
           wallpaper = ./_config/wallpapers/nomai_chart.png;
           cursor = "wii";
         };
-        dux = {
-          aiUsage = true;
-        };
         git = {
           name = "Runar Fredagsvik";
           email = "git@runar.ch";
@@ -58,6 +55,7 @@
           photocraft.enable = true;
         };
       }
+      "noctalia"
       "quantum-moon"
       "zsh"
       "matrix"

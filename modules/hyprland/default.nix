@@ -63,7 +63,14 @@
         ...
       }:
       let
-        inherit (lib'.hyprland) kb exec onStart lua;
+        inherit (lib'.hyprland)
+          kb
+          exec
+          onStart
+          lua
+          fromClassList
+          fromClassList'
+          ;
         inherit (pkgs.stdenv.hostPlatform) system;
         inherit (pkgs.writers) writeNuBin;
         inherit (lib) mkDefault;
@@ -72,7 +79,7 @@
 
         inherit (config.lib.stylix) colors;
 
-        hypr-snap ="${writeNuBin "hypr-snap" (builtins.readFile ./bin/hypr-snap.nu)}/bin/hypr-snap";
+        hypr-snap = "${writeNuBin "hypr-snap" (builtins.readFile ./bin/hypr-snap.nu)}/bin/hypr-snap";
 
         hypr-gamemode = "${writeNuBin "hypr-gamemode" (builtins.readFile ./bin/hypr-gamemode.nu)}/bin/hypr-gamemode";
 
@@ -136,7 +143,7 @@
           (kb "SUPER" "A" (exec hypr-pin) { })
           (kb "ALT" "P" (exec "${grimblast} --freeze copy area") { })
           (kb "ALT SHIFT" "P"
-            (exec ''${grimblast} --freeze save area - | ${lib.getExe pkgs.waytator} --stdin --name Screenshot.png --close-on-copy'')
+            (exec "${grimblast} --freeze save area - | ${lib.getExe pkgs.waytator} --stdin --name Screenshot.png --close-on-copy")
             { }
           )
 
@@ -144,6 +151,8 @@
           (kb "SUPER" "right" ''function() nav.focus("right") end'' { })
           (kb "SUPER" "up" ''function() nav.focus("up") end'' { })
           (kb "SUPER" "down" ''function() nav.focus("down") end'' { })
+
+          (kb "SUPER" "minus" "hl.dsp.window.toggle_swallow()" { })
 
           # Layout-scoped column focus (not hl.dsp.focus): stays within the
           # workspace and doesn't cross monitors. Dispatched via exec rather than
@@ -261,21 +270,25 @@
         windowRules = [
           {
             match = {
-              class = "(pinentry-)(.*)";
+              class = fromClassList' [ "pinentry-" ];
             };
             pin = true;
             stay_focused = true;
           }
           {
             match = {
-              class = "(gcr-prompter)";
+              class = fromClassList [
+                "gcr-prompter"
+                "ssh-askpass"
+              ];
             };
             pin = true;
             stay_focused = true;
+            dim_around = true;
           }
           {
             match = {
-              class = "^dev\\.faetalize\\.waytator$";
+              class = fromClassList [ "dev.faetalize.waytator" ];
             };
             float = true;
           }
@@ -289,33 +302,24 @@
 
           {
             match = {
-              class = "kitty";
+              class = fromClassList [
+                "kitty"
+                "org.wezfurlong.wezterm"
+              ];
             };
             opacity = 0.8;
           }
-          {
-            match = {
-              class = "org.wezfurlong.wezterm";
-            };
-            opacity = 0.8;
-          }
-          # {
-          #   match = {
-          #     class = "com.mitchellh.ghostty";
-          #   };
-          #   opacity = 0.8;
-          # }
 
           {
             match = {
-              class = "^jetbrains-";
+              class = fromClassList' [ "^jetbrains-" ];
               float = true;
             };
             no_initial_focus = true;
           }
           {
             match = {
-              class = "^jetbrains-toolbox$";
+              class = fromClassList [ "jetbrains-toolbox" ];
               float = true;
             };
             no_initial_focus = false;
@@ -324,13 +328,13 @@
           # Games
           {
             match = {
-              class = "steam";
+              class = fromClassList' [ "steam" ];
             };
             no_initial_focus = true;
           }
           {
             match = {
-              class = "steam";
+              class = fromClassList' [ "steam" ];
               title = "^()$";
             };
             stay_focused = true;
@@ -341,19 +345,19 @@
           }
           {
             match = {
-              class = "steam";
+              class = fromClassList' [ "steam" ];
             };
             workspace = "4 silent";
           }
           {
             match = {
-              class = "steamwebhelper";
+              class = fromClassList [ "steamwebhelper" ];
             };
             workspace = "4 silent";
           }
           {
             match = {
-              class = "osu!";
+              class = fromClassList [ "osu!" ];
             };
             workspace = 10;
           }
@@ -372,60 +376,56 @@
           }
           {
             match = {
-              class = "gamescope";
+              class = fromClassList [ "gamescope" ];
             };
             workspace = 10;
           }
 
-          # TODO A way to group these by the rule they set (all ws2 in one).
           {
             match = {
-              class = "(discord)";
-            };
-            workspace = "2 silent";
-          }
-          {
-            match = {
-              class = "(element)";
-            };
-            workspace = "2 silent";
-          }
-          {
-            match.class = "(moe.sable.client)";
-            workspace = "2 silent";
-          }
-          {
-            match = {
-              class = "(teams-for-linux)";
-            };
-            workspace = "2 silent";
-          }
-          {
-            match = {
-              class = "(vesktop)";
+              class = fromClassList [
+                "discord"
+                "element"
+                "moe.sable.client"
+                "teams-for-linux"
+                "vesktop"
+              ];
             };
             workspace = "2 silent";
           }
 
           {
             match = {
-              class = "(firefox)(.*)";
+              class = fromClassList [
+                "firefox"
+                "zen"
+                "zen-beta"
+              ];
               title = "(Picture-in-Picture)";
             };
             float = true;
             workspace = 2;
             keep_aspect_ratio = true;
+            # dim_around = true;
           }
           {
             match = {
-              class = "(firefox).*";
+              class = fromClassList [
+                "firefox"
+                "zen"
+                "zen-beta"
+              ];
               title = "(Opening)(.*)";
             };
             float = true;
           }
           {
             match = {
-              class = "(firefox).*";
+              class = fromClassList [
+                "firefox"
+                "zen"
+                "zen-beta"
+              ];
               title = "(Save As)(.*)";
             };
             float = true;
@@ -433,36 +433,13 @@
 
           {
             match = {
-              class = "zen";
-              title = "(Picture-in-Picture)";
+              class = fromClassList [
+                "zen"
+                "zen-beta"
+                "dev.zed.Zed"
+              ];
             };
-            float = true;
-            workspace = 2;
-            dim_around = true;
-            keep_aspect_ratio = true;
-          }
-          {
-            match = {
-              class = "zen";
-              title = "(Opening)(.*)";
-            };
-            float = true;
-          }
-          {
-            match = {
-              class = "zen";
-              title = "(Save As)(.*)";
-            };
-            float = true;
-          }
-
-          {
-            match = {
-              class = "ssh-askpass";
-            };
-            pin = true;
-            stay_focused = true;
-            dim_around = true;
+            scrolling_width = 1.0;
           }
 
           {
@@ -650,32 +627,33 @@
                   ];
                 }
               ];
-              on = map onStart [
-                "${lib.getExe pkgs.sway-audio-idle-inhibit}"
-                "${lib.getExe pkgs.networkmanagerapplet}"
-                "${hypr-gamemode}"
-                "${pypr}"
-              ]
-              ++ [
-                {
-                  _args = [
-                    "workspace.created"
-                    (lua ''
-                      function(ws)
-                        if not ws.is_empty or ws.name ~= "special:scratchpad" then
-                          return
-                        end
+              on =
+                map onStart [
+                  "${lib.getExe pkgs.sway-audio-idle-inhibit}"
+                  "${lib.getExe pkgs.networkmanagerapplet}"
+                  "${hypr-gamemode}"
+                  "${pypr}"
+                ]
+                ++ [
+                  {
+                    _args = [
+                      "workspace.created"
+                      (lua ''
+                        function(ws)
+                          if not ws.is_empty or ws.name ~= "special:scratchpad" then
+                            return
+                          end
 
-                        hl.exec_cmd("${terminal}", {
-                          float = true,
-                          size = { 1200, 760 },
-                          workspace = ws.name .. " silent",
-                        })
-                      end
-                    '')
-                  ];
-                }
-              ];
+                          hl.exec_cmd("${terminal}", {
+                            float = true,
+                            size = { 1200, 760 },
+                            workspace = ws.name .. " silent",
+                          })
+                        end
+                      '')
+                    ];
+                  }
+                ];
               config = {
                 general = {
                   gaps_in = 5;
@@ -738,7 +716,12 @@
                   key_press_enables_dpms = true;
                   render_unfocused_fps = 30;
                   allow_session_lock_restore = 1;
-                  swallow_regex = "^(Alacritty|kitty|org.wezfurlong.wezterm|com.mitchellh.ghostty)$";
+                  swallow_regex = fromClassList [
+                    "Alacritty"
+                    "kitty"
+                    "org.wezfurlong.wezterm"
+                    "com.mitchellh.ghostty"
+                  ];
                   animate_manual_resizes = cfg.extraAnimations;
                   animate_mouse_windowdragging = cfg.extraAnimations;
                 };

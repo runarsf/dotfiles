@@ -14,6 +14,7 @@
       inherit (lib)
         mkEnableOption
         mkOption
+        optionals
         types
         concatMapStrings
         mapAttrsToList
@@ -40,8 +41,8 @@
       # sdkmanager marks a license accepted by storing the sha1 of its text
       acceptedLicense = texts: concatMapStrings (t: "\n" + builtins.hashString "sha1" t) texts;
 
-      # androidenv puts everything under libexec with no bin/, no cmdline-tools/latest
-      # and no licenses/, all three of which flutter and gradle expect.
+      # androidenv puts everything under libexec with no cmdline-tools/latest and
+      # no licenses/, both of which flutter and gradle expect.
       sdkRoot = pkgs.runCommand "android-sdk-root" { } ''
         src=${sdk.androidsdk}/libexec/android-sdk
         cmdlineTools=$src/${sdk.cmdline-tools-package.path}
@@ -58,12 +59,6 @@
         done
         ln -s "$cmdlineTools" "$out/cmdline-tools/latest"
 
-        mkdir "$out/bin"
-        ln -s "$cmdlineTools"/bin/* "$out/bin/"
-        if [ -e "$src/emulator/emulator" ]; then
-          ln -s "$src/emulator/emulator" "$out/bin/"
-        fi
-
         # version-independent path for aapt2FromMavenOverride
         for candidate in "$src"/build-tools/*/aapt2; do
           ln -sf "$candidate" "$out/aapt2"
@@ -79,6 +74,8 @@
     in
     {
       options.modules.android = {
+        # On, nix owns the SDK. Off, Android Studio does, and its SDK Manager
+        # needs "Android SDK Command-line Tools" ticked for avdmanager.
         sdk = mkEnableOption "Android SDK from nixpkgs; Android Studio brings its own";
 
         sdkRoot = mkOption {
@@ -96,10 +93,55 @@
         # /dev/kvm for the emulator, whether it comes from the SDK or Android Studio
         users.groups.kvm.members = config.primaryUsers;
 
+        # The SDK's own adb in platform-tools comes first on PATH, so these are
+        # only the fallback for when there is no SDK yet.
         environment.systemPackages = with pkgs; [
           android-tools
           jdk
         ];
+
+        # Android Studio downloads an unpatched emulator, so nix-ld has to supply
+        # what it links against. Same list androidenv patches its own emulator
+        # with, minus libcxx: aapt and the emulator both ask for an unversioned
+        # libc++.so and ship their own, and nixpkgs' is an ld script, not a library.
+        programs.nix-ld.libraries = optionals (!cfg.sdk) (
+          with pkgs;
+          [
+            alsa-lib
+            dbus
+            expat
+            freetype
+            glibc
+            libGL
+            libbsd
+            libdrm
+            libgbm
+            libice
+            libpulseaudio
+            libsm
+            libtiff
+            libuuid
+            libx11
+            libxcb
+            libxcomposite
+            libxcursor
+            libxdamage
+            libxext
+            libxfixes
+            libxi
+            libxkbfile
+            libxrender
+            libxshmfence
+            libxtst
+            ncurses5
+            nspr
+            nss
+            stdenv.cc.cc
+            systemd
+            waylandpp.lib
+            zlib
+          ]
+        );
       };
     }
   );
@@ -197,6 +239,12 @@
           ANDROID_HOME = sdkDir;
           ANDROID_SDK_ROOT = sdkDir;
           JAVA_HOME = "${pkgs.jdk17}";
+
+          # sdkmanager, avdmanager and Android Studio put .android under
+          # XDG_CONFIG_HOME; the emulator only ever looks in ~/.android. Pin both
+          # to ~/.android so they see the same AVDs.
+          ANDROID_USER_HOME = "${config.home.homeDirectory}/.android";
+          ANDROID_AVD_HOME = "${config.home.homeDirectory}/.android/avd";
         }
         // optionalAttrs isLinux {
           CHROME_EXECUTABLE = "${pkgs.chromium}/bin/chromium";
@@ -208,7 +256,19 @@
           GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdkDir}/aapt2";
         };
 
-        home.sessionPath = [ "$HOME/.pub-cache/bin" ];
+        # Android Studio keeps putting .android under XDG_CONFIG_HOME. Point that
+        # at the real one so it finds the same AVDs whichever path it picks.
+        xdg.configFile.".android".source =
+          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.android";
+
+        # avdmanager and sdkmanager live in cmdline-tools, adb and fastboot in
+        # platform-tools, emulator and mksdcard in emulator.
+        home.sessionPath = [
+          "$HOME/.pub-cache/bin"
+          "${sdkDir}/cmdline-tools/latest/bin"
+          "${sdkDir}/platform-tools"
+          "${sdkDir}/emulator"
+        ];
       };
     }
   );

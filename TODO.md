@@ -50,6 +50,9 @@
 - fail2ban
 - convert mkService to a module instead like users and hosts
 - should moving windows left/right also cross monitor boundaries like moving focus?
+- find a way to have multiple "themes" (multi-app, not just colors). e.g., rounded with transparency or no-border-radius and brutalist
+- https://github.com/LumePart/Explo
+- add all substituters to nixConfig in flake.nix
 
 ## Containers
 

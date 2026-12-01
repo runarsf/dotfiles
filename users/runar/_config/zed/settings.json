@@ -85,7 +85,8 @@
   "use_smartcase_search": true,
   "diagnostics": {
     "inline": {
-      "enabled": true
+      "enabled": true,
+      "min_column": 80
     }
   },
   "linked_edits": false,
@@ -531,6 +532,7 @@
     "github-theme": true,
     "gosum": true,
     "graphviz": true,
+    "groovy": true,
     "haskell": true,
     "html": true,
     "http": true,
