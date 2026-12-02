@@ -220,7 +220,7 @@
   },
   "file_types": {
     "Dockerfile": ["Dockerfile", "Dockerfile.*"],
-    "JSON": ["json", "jsonc", "*.code-snippets"]
+    "JSON": ["json", "jsonc", "*.code-snippets", "*.arb"]
   },
   "file_scan_exclusions": [
     "**/.git",

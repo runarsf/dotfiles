@@ -1,5 +1,19 @@
 [
   {
+    "label": "JSON : Sort keys",
+    "command": "jq -S . \"$ZED_FILE\" > \"$ZED_FILE.sorted\" && mv \"$ZED_FILE.sorted\" \"$ZED_FILE\"",
+    "cwd": "${ZED_WORKTREE_ROOT}",
+    "shell": {
+      "program": "bash"
+    },
+    "allow_concurrent_runs": false,
+    "use_new_terminal": false,
+    "reveal": "on_failure",
+    "hide": "on_success",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
     "label": "file_finder",
     "command": "zeditor \"$(tv files)\"",
     "hide": "always",

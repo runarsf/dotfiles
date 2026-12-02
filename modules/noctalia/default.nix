@@ -100,6 +100,7 @@
 
             plugin_settings = {
               "ahmedhossamdev/sticky-notes" = {
+                no_colors = true;
                 panel_placement = "floating";
                 use_wallpaper_colors = true;
               };
