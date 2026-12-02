@@ -9,7 +9,7 @@
   };
 
   flake.homeModules.noctalia =
-    { config, lib, ... }:
+    { config, lib, pkgs, ... }:
     let
       inherit (lib) mkOption mkIf;
       inherit (lib.types) nullOr pathWith;
@@ -34,11 +34,19 @@
 
           customPalettes.nomai-chart-sft = ./palettes/nomai-chart-sft.json;
 
+          # xdg-open for sticky-notes and rss-notifier; hyprctl comes from the system
+          extraPackages = [ pkgs.xdg-utils ];
+
           settings = {
             bar.default = {
               start = [
                 "workspaces"
+                "spacer_4"
+                "toggle"
+                "spacer_5"
                 "clipboard"
+                "bar"
+                "badge"
               ];
               center = [
                 "clock"
@@ -72,6 +80,33 @@
             lockscreen.enabled = false;
             lockscreen_widgets.enabled = false;
 
+            plugins = {
+              enabled = [
+                "maddingo/hypr-layout-switcher"
+                "ahmedhossamdev/sticky-notes"
+                "nilsonlinux/rss-notifier"
+              ];
+
+              # replaces the built-in git sources; nix pins the revision
+              source = [
+                {
+                  name = "community";
+                  kind = "path";
+                  location = "${inputs.noctalia-plugins}";
+                  enabled = true;
+                }
+              ];
+            };
+
+            plugin_settings = {
+              "ahmedhossamdev/sticky-notes" = {
+                panel_placement = "floating";
+                use_wallpaper_colors = true;
+              };
+
+              "nilsonlinux/rss-notifier".Panel_placement = "floating";
+            };
+
             shell = {
               avatar_path = mkIf (cfg.avatar != null) cfg.avatar;
               corner_radius_scale = 0.0;
@@ -98,6 +133,10 @@
             wallpaper.enabled = false;
 
             widget = {
+              badge.type = "nilsonlinux/rss-notifier:badge";
+              bar.type = "ahmedhossamdev/sticky-notes:bar";
+              toggle.type = "maddingo/hypr-layout-switcher:toggle";
+
               control-center.glyph = "snowflake";
 
               media = {
@@ -107,6 +146,8 @@
 
               spacer_2.type = "spacer";
               spacer_3.type = "spacer";
+              spacer_4.type = "spacer";
+              spacer_5.type = "spacer";
 
               tray.hidden = [ "Vicinae" ];
             };

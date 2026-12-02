@@ -86,6 +86,11 @@
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    noctalia-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
+
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     nix-update-git = {

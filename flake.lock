@@ -9669,6 +9669,22 @@
         "type": "github"
       }
     },
+    "noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796139385,
+        "narHash": "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
     "noctalia_2": {
       "inputs": {
         "nixpkgs": [
@@ -10752,6 +10768,7 @@
         "nixpkgs-multiverse": "nixpkgs-multiverse",
         "nixvim": "nixvim",
         "noctalia": "noctalia_3",
+        "noctalia-plugins": "noctalia-plugins",
         "nur": "nur_8",
         "nwg-displays": "nwg-displays_2",
         "sops-nix": "sops-nix_5",
