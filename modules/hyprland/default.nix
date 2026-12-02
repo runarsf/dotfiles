@@ -531,6 +531,8 @@
               require("monitors")
               require("workspaces")
 
+              ${builtins.readFile ./lua/cursor.lua}
+
               ${builtins.readFile ./lua/nav.lua}
 
               ${builtins.readFile ./lua/focus.lua}

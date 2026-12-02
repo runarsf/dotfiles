@@ -25,7 +25,7 @@ end
 
 local function focus_direction(dir)
   hl.dispatch(hl.dsp.focus({ direction = dir }))
-  hl.dispatch(hl.dsp.cursor.move_to_corner({ corner = 2 }))
+  cursor.follow_focus()
 end
 
 function nav.focus(dir)

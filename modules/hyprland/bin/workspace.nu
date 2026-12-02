@@ -24,6 +24,8 @@ def main [target: string] {
     }
   }
 
+  $cmdbuf ++= [ $"function\() cursor.follow_monitor\() end" ]
+
   let cmd = $cmdbuf | each {|cmd| "dispatch " + $cmd} | str join "; "
   hyprctl --batch $cmd o> /dev/null
 }
