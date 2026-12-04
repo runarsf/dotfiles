@@ -1,6 +1,6 @@
 _: {
   # UPDATE: Needed for solidtime-desktop. Drop once it moves to a supported electron.
-  nixpkgsConfig.permittedInsecurePackages = [ "electron-41.10.7" ];
+  nixpkgsConfig.permittedInsecurePackages = ["electron-41.10.7"];
 
   users.thomas = {
     root = ./.;
@@ -61,7 +61,8 @@ _: {
       }
       "quantum-moon"
       "hyprland"
-      "dux"
+      # "dux"
+      "noctalia"
       "yazi"
       "nushell"
       "fastfetch"
