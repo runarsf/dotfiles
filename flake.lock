@@ -1006,6 +1006,22 @@
         "type": "github"
       }
     },
+    "community-noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796392952,
+        "narHash": "sha256-KAm1xVe6O/+mk84RfrNSFdU82GnCBeBOhegiG4gFlmM=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "cf9da3aa62fbb9bbd02b00809fbdb791ec2ddf0f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1769737823,
@@ -9669,22 +9685,6 @@
         "type": "github"
       }
     },
-    "noctalia-plugins": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796139385,
-        "narHash": "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=",
-        "owner": "noctalia-dev",
-        "repo": "community-plugins",
-        "rev": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "community-plugins",
-        "type": "github"
-      }
-    },
     "noctalia_2": {
       "inputs": {
         "nixpkgs": [
@@ -10145,6 +10145,22 @@
       "original": {
         "owner": "yunfachi",
         "repo": "nypkgs",
+        "type": "github"
+      }
+    },
+    "official-noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796351611,
+        "narHash": "sha256-W8zVMxjtiAtZa7gPaQN6G02Fa13WGvVIZAEV3OTlXCE=",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "rev": "b5d3e2d73b66e70e13474284592aa88bbc2a51d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
         "type": "github"
       }
     },
@@ -10748,6 +10764,7 @@
       "inputs": {
         "alien": "alien",
         "artcraft": "artcraft",
+        "community-noctalia-plugins": "community-noctalia-plugins",
         "dux-gop": "dux-gop",
         "dux-plugin-registry": "dux-plugin-registry",
         "dux-shell": "dux-shell",
@@ -10768,9 +10785,9 @@
         "nixpkgs-multiverse": "nixpkgs-multiverse",
         "nixvim": "nixvim",
         "noctalia": "noctalia_3",
-        "noctalia-plugins": "noctalia-plugins",
         "nur": "nur_8",
         "nwg-displays": "nwg-displays_2",
+        "official-noctalia-plugins": "official-noctalia-plugins",
         "sops-nix": "sops-nix_5",
         "stackpkgs": "stackpkgs_5",
         "stylix": "stylix_5",

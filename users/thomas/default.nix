@@ -58,11 +58,17 @@ _: {
         wezterm = {
           bitmapFont = true;
         };
+        noctalia = {
+          bongocat = {
+            enable = true;
+            devices = ["/dev/input/event6"];
+            tappy_mode = true;
+          };
+        };
       }
       "quantum-moon"
       "hyprland"
       # "dux"
-      "noctalia"
       "yazi"
       "nushell"
       "fastfetch"
