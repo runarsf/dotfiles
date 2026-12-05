@@ -1,6 +1,7 @@
 _: {
   perSystem = { pkgs, ... }: {
-    packages.zsh-ez-compinit = pkgs.fetchFromGitHub { # follow:branch main
+    packages.zsh-ez-compinit = pkgs.fetchFromGitHub {
+      # follow:branch main
       owner = "mattmc3";
       repo = "ez-compinit";
       rev = "5c9b6da88a463573e26e6846ff164026640ef2f6";

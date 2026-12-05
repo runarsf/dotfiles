@@ -209,31 +209,32 @@
       };
 
       config = {
-        home.packages =
-          [ fvmTools ]
-          ++ (with pkgs; [
-            fvm
-            scrcpy
-            qtscrcpy
+        home.packages = [
+          fvmTools
+        ]
+        ++ (with pkgs; [
+          fvm
+          scrcpy
+          qtscrcpy
 
-            # Flutter/Gradle target JDK 17; the system jdk is 21
-            jdk17
-          ])
-          ++ optionals isLinux (
-            with pkgs;
-            [
-              # flutter build linux
-              cmake
-              ninja
-              pkg-config
-              gtk3
-              (lowPrio clang)
-            ]
-          )
-          ++ optionals cfg.ide [
-            pkgs.android-studio
+          # Flutter/Gradle target JDK 17; the system jdk is 21
+          jdk17
+        ])
+        ++ optionals isLinux (
+          with pkgs;
+          [
+            # flutter build linux
+            cmake
+            ninja
+            pkg-config
+            gtk3
+            (lowPrio clang)
           ]
-          ++ optionals (nixSdk != null) [ nixSdk ];
+        )
+        ++ optionals cfg.ide [
+          pkgs.android-studio
+        ]
+        ++ optionals (nixSdk != null) [ nixSdk ];
 
         home.sessionVariables = {
           ANDROID_HOME = sdkDir;

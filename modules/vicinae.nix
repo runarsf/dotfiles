@@ -14,16 +14,14 @@
 
   flake.homeModules.vicinae =
     {
-      config,
       lib,
       pkgs,
       osConfig,
       ...
     }:
     let
-      inherit (lib'.hyprland) lua onStart;
+      inherit (lib'.hyprland) lua;
       inherit (pkgs.stdenv.hostPlatform) system;
-      inherit (inputs.vicinae.lib.${system}) mkRayCastExtension;
 
       # System mesa may need a newer glibc than vicinae's pinned nixpkgs provides
       vicinaeMesa = inputs.vicinae.inputs.nixpkgs.legacyPackages.${system}.mesa;

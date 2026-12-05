@@ -42,11 +42,12 @@ in
         if unknown == [ ] then
           entry
         else
-          throw "readConfigDir: ${toString path} sets unknown attribute(s) ${
-            lib.concatStringsSep ", " unknown
-          }; expected homeModule and/or nixosModule";
+          throw "readConfigDir: ${toString path} sets unknown attribute(s) ${lib.concatStringsSep ", " unknown}; expected homeModule and/or nixosModule";
     in
-    if root == null || !(builtins.pathExists dir) then [ ] else map load (lib'.concatPaths { paths = dir; });
+    if root == null || !(builtins.pathExists dir) then
+      [ ]
+    else
+      map load (lib'.concatPaths { paths = dir; });
 
   # What useModules takes: names, or attrsets of name -> module config.
   modulesType = lib.types.listOf (lib.types.either lib.types.str (lib.types.attrsOf lib.types.raw));

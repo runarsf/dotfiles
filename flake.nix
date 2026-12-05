@@ -128,33 +128,35 @@
     ];
   };
 
-  outputs = inputs @ {
-    import-tree,
-    flake-parts,
-    ...
-  }: let
-    inherit (flake-parts.lib) mkFlake;
+  outputs =
+    inputs@{
+      import-tree,
+      flake-parts,
+      ...
+    }:
+    let
+      inherit (flake-parts.lib) mkFlake;
 
-    # lib/ is read here instead of by import-tree, so its files are plain
-    # functions rather than flake modules.
-    myLib = import ./lib {inherit inputs;};
+      # lib/ is read here instead of by import-tree, so its files are plain
+      # functions rather than flake modules.
+      myLib = import ./lib { inherit inputs; };
 
-    # Everything but hosts and users. Other flakes import it and set
-    # hosts.<name> and users.<name>; they need these inputs too.
-    shared = {
-      imports = [
-        (import-tree [
-          ./parts
-          ./modules
-          ./packages
-        ])
-      ];
+      # Everything but hosts and users. Other flakes import it and set
+      # hosts.<name> and users.<name>; they need these inputs too.
+      shared = {
+        imports = [
+          (import-tree [
+            ./parts
+            ./modules
+            ./packages
+          ])
+        ];
 
-      _module.args.lib' = myLib.lib';
-      flake.lib = myLib.own;
-    };
-  in
-    mkFlake {inherit inputs;} {
+        _module.args.lib' = myLib.lib';
+        flake.lib = myLib.own;
+      };
+    in
+    mkFlake { inherit inputs; } {
       imports = [
         shared
         (import-tree [

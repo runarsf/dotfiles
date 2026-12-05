@@ -160,7 +160,8 @@ let
     };
 
   userHomeModule = _: user: {
-    imports = (resolve user).home ++ catAttrs "homeModule" (lib'.readConfigDir user.root) ++ [ user.home ];
+    imports =
+      (resolve user).home ++ catAttrs "homeModule" (lib'.readConfigDir user.root) ++ [ user.home ];
 
     home.stateVersion = user.stateVersion;
   };
@@ -218,7 +219,8 @@ in
   };
 
   config.flake = {
-    nixosModules = mapAttrs userNixosModule config.users // mapAttrs serviceUserNixosModule config.serviceUsers;
+    nixosModules =
+      mapAttrs userNixosModule config.users // mapAttrs serviceUserNixosModule config.serviceUsers;
     homeModules = mapAttrs userHomeModule config.users;
     homeConfigurations = mapAttrs userHomeConfiguration config.users;
   };

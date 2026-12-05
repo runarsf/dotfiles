@@ -1,4 +1,10 @@
-{ self, inputs, lib', ... }: {
+{
+  self,
+  inputs,
+  lib',
+  ...
+}:
+{
   flake.nixosModules.teleport =
     {
       config,

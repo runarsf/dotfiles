@@ -56,10 +56,7 @@
           # A declared network is a quadlet unit of its own; anything else
           # (pasta, host, an existing network) passes through as given.
           network =
-            if builtins.hasAttr unit.network cfg.networks then
-              "${unit.network}.network"
-            else
-              unit.network;
+            if builtins.hasAttr unit.network cfg.networks then "${unit.network}.network" else unit.network;
         in
         lib.concatStringsSep "\n" [
           (section "Unit" [
@@ -84,9 +81,7 @@
             ++ lib.mapAttrsToList (k: v: "Environment=${k}=${v}") unit.environment
             ++ map (f: "EnvironmentFile=${f}") unit.environmentFiles
             ++ lib.optional (unit.exec != null) "Exec=${unit.exec}"
-            ++ lib.optional (
-              unit.podmanArgs != [ ]
-            ) "PodmanArgs=${lib.concatStringsSep " " unit.podmanArgs}"
+            ++ lib.optional (unit.podmanArgs != [ ]) "PodmanArgs=${lib.concatStringsSep " " unit.podmanArgs}"
           ))
           (section "Service" [
             "Restart=${unit.restart}"
@@ -334,7 +329,8 @@
         };
 
         # Required for rootless podman user units to find newuidmap/sh
-        systemd.user.settings.Manager.DefaultEnvironment = "PATH=/run/current-system/sw/bin:/run/wrappers/bin";
+        systemd.user.settings.Manager.DefaultEnvironment =
+          "PATH=/run/current-system/sw/bin:/run/wrappers/bin";
 
         users.users.${cfg.user} = {
           linger = true;

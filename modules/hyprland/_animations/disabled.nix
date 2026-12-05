@@ -1,5 +1,4 @@
-_:
-{
+_: {
   enabled = false;
   curves = { };
   animations = [ ];

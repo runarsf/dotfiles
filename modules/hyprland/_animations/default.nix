@@ -13,8 +13,14 @@ let
   bezier = x1: y1: x2: y2: {
     type = "bezier";
     points = [
-      [ x1 y1 ]
-      [ x2 y2 ]
+      [
+        x1
+        y1
+      ]
+      [
+        x2
+        y2
+      ]
     ];
   };
 
@@ -72,8 +78,7 @@ let
   };
 
   presets = lib.mapAttrs' (
-    file: _:
-    lib.nameValuePair (lib.removeSuffix ".nix" file) (import (./. + "/${file}") helpers)
+    file: _: lib.nameValuePair (lib.removeSuffix ".nix" file) (import (./. + "/${file}") helpers)
   ) (lib.filterAttrs (file: type: type == "regular" && file != "default.nix") (builtins.readDir ./.));
 
   preset = presets.${cfg.animationPreset};
@@ -89,7 +94,12 @@ in
   config = lib.mkIf (osConfig.host.desktop or true) {
     wayland.windowManager.hyprland.settings = {
       config.animations.enabled = preset.enabled or true;
-      curve = lib.mapAttrsToList (name: curve: { _args = [ name curve ]; }) preset.curves;
+      curve = lib.mapAttrsToList (name: curve: {
+        _args = [
+          name
+          curve
+        ];
+      }) preset.curves;
       animation = preset.animations;
     };
   };

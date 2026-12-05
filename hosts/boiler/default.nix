@@ -3,7 +3,7 @@ _: {
     root = ./.;
 
     stateVersion = "24.05";
-    users = ["thomas"];
+    users = [ "thomas" ];
 
     modules = [
       "easyeffects"
@@ -26,7 +26,7 @@ _: {
       }
       {
         emulation = {
-          consoles = ["retroarch"];
+          consoles = [ "retroarch" ];
         };
       }
       "randomizer"
@@ -49,9 +49,9 @@ _: {
                 y = 0;
               };
             };
-            focus-at-startup = _: {};
+            focus-at-startup = _: { };
             hot-corners = {
-              off = _: {};
+              off = _: { };
             };
           };
           "HDMI-A-1" = {
@@ -63,7 +63,7 @@ _: {
               };
             };
             hot-corners = {
-              off = _: {};
+              off = _: { };
             };
           };
         };

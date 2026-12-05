@@ -1,6 +1,7 @@
 _: {
   perSystem = { pkgs, ... }: {
-    packages.zsh-docker-aliases = pkgs.fetchFromGitHub { # follow:branch master
+    packages.zsh-docker-aliases = pkgs.fetchFromGitHub {
+      # follow:branch master
       owner = "akarzim";
       repo = "zsh-docker-aliases";
       rev = "77716803ac38ed0ab414c71ff25c8f9565ec2849";

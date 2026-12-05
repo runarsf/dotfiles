@@ -23,7 +23,10 @@
         };
       };
 
-      networking.firewall.trustedInterfaces = [ "docker0" "br-+" ];
+      networking.firewall.trustedInterfaces = [
+        "docker0"
+        "br-+"
+      ];
 
       users.groups.docker.members = config.primaryUsers;
 

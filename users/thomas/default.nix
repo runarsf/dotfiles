@@ -1,6 +1,6 @@
 _: {
   # UPDATE: Needed for solidtime-desktop. Drop once it moves to a supported electron.
-  nixpkgsConfig.permittedInsecurePackages = ["electron-41.10.7"];
+  nixpkgsConfig.permittedInsecurePackages = [ "electron-41.10.7" ];
 
   users.thomas = {
     root = ./.;
@@ -42,7 +42,7 @@ _: {
         git = {
           name = "Thomas Espervik";
           email = "thoesp@protonmail.com";
-          emailSelector.extraEmails = ["thomes@stud.ntnu.no"];
+          emailSelector.extraEmails = [ "thomes@stud.ntnu.no" ];
         };
         zen = {
           customPrefs = {
@@ -61,7 +61,7 @@ _: {
         noctalia = {
           bongocat = {
             enable = true;
-            devices = ["/dev/input/event6"];
+            devices = [ "/dev/input/event6" ];
             tappy_mode = true;
           };
         };
@@ -76,7 +76,7 @@ _: {
       "japanese"
     ];
 
-    home = {pkgs, ...}: {
+    home = { pkgs, ... }: {
       home.packages = with pkgs; [
         solidtime-desktop
         spotify

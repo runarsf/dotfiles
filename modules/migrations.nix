@@ -79,10 +79,10 @@
               :
         ''
         + optionalString entry.once ''
-              if [ -z "''${DRY_RUN:-}" ]; then
-                mkdir -p "${markers}"
-                touch "${markers}/${name}"
-              fi
+          if [ -z "''${DRY_RUN:-}" ]; then
+            mkdir -p "${markers}"
+            touch "${markers}/${name}"
+          fi
         ''
         + ''
             else
@@ -157,9 +157,7 @@
 
         home.activation = mapAttrs' (
           name: entry:
-          nameValuePair "migrate-${name}" (
-            lib.hm.dag.entryBetween entry.before entry.after (step name entry)
-          )
+          nameValuePair "migrate-${name}" (lib.hm.dag.entryBetween entry.before entry.after (step name entry))
         ) entries;
       };
     }

@@ -1,7 +1,12 @@
 { lib, ... }:
 let
   inherit (builtins) toJSON;
-  inherit (lib) filter splitString concatStringsSep escapeRegex;
+  inherit (lib)
+    filter
+    splitString
+    concatStringsSep
+    escapeRegex
+    ;
 
   lua = lib.generators.mkLuaInline;
   mkKeysum =

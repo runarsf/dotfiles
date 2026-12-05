@@ -8,7 +8,12 @@
   flake.homeModules.cli = lib'.mkModule "cli" {
     wants = [ "stylix" ];
     config =
-      { config, lib, pkgs, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
       let
         inherit (pkgs.stdenv.hostPlatform) system;
       in
@@ -28,47 +33,49 @@
         };
 
         # git comes from the git module when it is enabled; its package is wrapped there.
-        home.packages = lib.optional (!(config.modules.git.enable or false)) pkgs.git ++ (with pkgs; [
-          vim
-          wget
-          curl
-          zip
-          unzip
+        home.packages =
+          lib.optional (!(config.modules.git.enable or false)) pkgs.git
+          ++ (with pkgs; [
+            vim
+            wget
+            curl
+            zip
+            unzip
 
-          bat
-          eza
-          ripgrep
-          fd
-          sad
+            bat
+            eza
+            ripgrep
+            fd
+            sad
 
-          btop
-          ncdu
-          dysk
-          killall
-          moreutils
-          watchexec
-          expect
+            btop
+            ncdu
+            dysk
+            killall
+            moreutils
+            watchexec
+            expect
 
-          gay
-          blahaj
-          krabby
-          cowsay
+            gay
+            blahaj
+            krabby
+            cowsay
 
-          tldr
-          dig
-          socat
-          nmap
+            tldr
+            dig
+            socat
+            nmap
 
-          jq
-          yq
-          fx
-          imagemagick
-          bc
+            jq
+            yq
+            fx
+            imagemagick
+            bc
 
-          yt-dlp
-          appimage-run
-          inputs.alien.packages.${system}.nix-alien
-        ]);
+            yt-dlp
+            appimage-run
+            inputs.alien.packages.${system}.nix-alien
+          ]);
 
         home.file.".bcrc".text = ''
           define pow(a, b) {

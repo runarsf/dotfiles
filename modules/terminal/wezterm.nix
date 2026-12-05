@@ -102,10 +102,11 @@ in
           programs.wezterm = {
             enable = true;
             package = self.packages.${system}.wezterm.wrap {
-              modules.wezterm =
-                { inherit (cfg) bitmapFont; }
-                // optionalAttrs (cfg.font != null) { inherit (cfg) font; }
-                // optionalAttrs (cfg.fontSize != null) { inherit (cfg) fontSize; };
+              modules.wezterm = {
+                inherit (cfg) bitmapFont;
+              }
+              // optionalAttrs (cfg.font != null) { inherit (cfg) font; }
+              // optionalAttrs (cfg.fontSize != null) { inherit (cfg) fontSize; };
             };
           };
         };
