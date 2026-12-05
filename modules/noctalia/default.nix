@@ -177,9 +177,10 @@
 
               cat = mkIf cfg.bongocat.enable {
                 type = "noctalia/bongocat:cat";
-                input_devices = throwIf (
-                  cfg.bongocat.devices == [ ]
-                ) "At least one input device must be set for bongocat to work" cfg.bongocat.devices;
+                input_devices =
+                  throwIf (cfg.bongocat.devices == [ ])
+                    "At least one input device must be set for bongocat to work. You can find these by name in /dev/input/by-id, but (it seems) the plugin cannot follow symlinks, so trace the named entry you want back to the corresponding event in the parent directory."
+                    cfg.bongocat.devices;
                 audio_spectrum = cfg.bongocat.tappy_mode;
                 tappy_mode = cfg.bongocat.tappy_mode;
               };
